@@ -3,7 +3,7 @@
  * Only provides video streaming without face detection, web UI, or other features
  */
 
- 
+
 #include <Arduino.h>
 #include "esp_http_server.h"
 #include "esp_timer.h"
@@ -57,6 +57,7 @@ static esp_err_t stream_handler(httpd_req_t *req)
     uint8_t * _jpg_buf = NULL;
     char * part_buf[128];
 
+    // Set HTTP response content type to multipart
     res = httpd_resp_set_type(req, _STREAM_CONTENT_TYPE);
     if(res != ESP_OK){
         return res;
